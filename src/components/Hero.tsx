@@ -182,59 +182,90 @@ export const Hero: React.FC<HeroProps> = ({ lang, onNotify }) => {
 
           {/* Right Profile Glass Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <BentoCard tilt className="w-full max-w-md p-5 sm:p-6 animate-float-slow">
-              {/* Top window chrome */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                </div>
-                <span className="font-mono text-[11px] text-slate-400 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
-                  profile.card.tsx
-                </span>
-              </div>
+            <div className="relative w-full max-w-md animate-float-slow group/card">
+              {/* Ambient glowing halo behind card */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-[1.85rem] bg-gradient-to-tr from-indigo-500/30 via-cyan-400/20 to-violet-500/30 opacity-60 blur-xl transition-opacity duration-500 group-hover/card:opacity-95"
+              />
 
-              {/* Avatar Frame */}
-              <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 bg-[#0b0d15] mb-5 group">
-                <img
-                  src={profileData.personal.avatar}
-                  alt={profileData.personal.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07080d] via-[#07080d]/60 to-transparent" />
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between">
-                  <div>
-                    <p className="font-display text-lg font-bold text-white leading-tight">
-                      {profileData.personal.name}
-                    </p>
-                    <p className="font-mono text-xs text-cyan-300">
-                      {profileData.personal.handle}
-                    </p>
+              <BentoCard tilt className="relative w-full p-5 sm:p-6">
+                {/* Top window chrome */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 transition-transform group-hover/card:scale-110" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 transition-transform delay-75 group-hover/card:scale-110" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 transition-transform delay-150 group-hover/card:scale-110" />
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-medium backdrop-blur-md">
-                    ONLINE
+                  <span className="font-mono text-[11px] text-slate-400 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06] group-hover/card:border-cyan-400/30 group-hover/card:text-cyan-200 transition-colors">
+                    profile.card.tsx
                   </span>
                 </div>
-              </div>
 
-              {/* Mini Quick Metrics Row */}
-              <div className="grid grid-cols-3 gap-2.5">
-                {profileData.about.stats.map((stat, idx) => (
+                {/* Avatar Frame with Scanline + Shimmer + HUD Corners */}
+                <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 bg-[#0b0d15] mb-5 group">
+                  <img
+                    src={profileData.personal.avatar}
+                    alt={profileData.personal.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  {/* Subtle glass diagonal shimmer on hover */}
                   <div
-                    key={idx}
-                    className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3 text-center"
-                  >
-                    <div className="font-display text-xl font-bold text-white">
-                      {stat.value}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12"
+                  />
+
+                  {/* Subtle cyber scan beam */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.65)] animate-scan-beam"
+                  />
+
+                  {/* HUD Corner Brackets */}
+                  <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-cyan-400/50 rounded-tl-sm opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <span className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-cyan-400/50 rounded-tr-sm opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-indigo-400/50 rounded-bl-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-indigo-400/50 rounded-br-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07080d] via-[#07080d]/65 to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between">
+                    <div>
+                      <p className="font-display text-lg font-bold text-white leading-tight">
+                        {profileData.personal.name}
+                      </p>
+                      <p className="font-mono text-xs text-cyan-300">
+                        {profileData.personal.handle}
+                      </p>
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5 leading-tight">
-                      {stat.label[lang]}
-                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-medium backdrop-blur-md">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                      </span>
+                      ONLINE
+                    </span>
                   </div>
-                ))}
-              </div>
-            </BentoCard>
+                </div>
+
+                {/* Mini Quick Metrics Row */}
+                <div className="grid grid-cols-3 gap-2.5">
+                  {profileData.about.stats.map((stat, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] hover:border-cyan-400/30 p-3 text-center transition-all duration-300 hover:-translate-y-0.5"
+                    >
+                      <div className="font-display text-xl font-bold text-white">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5 leading-tight">
+                        {stat.label[lang]}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </BentoCard>
+            </div>
           </div>
         </div>
 
