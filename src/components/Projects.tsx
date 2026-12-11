@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github, Sparkles, X } from 'lucide-react';
 import { Language, ProjectItem, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
+import { Reveal } from './Reveal';
 
 interface ProjectsProps {
   lang: Language;
@@ -20,6 +21,7 @@ export const Projects: React.FC<ProjectsProps> = ({ lang }) => {
     <section id="projects" className="py-20 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         {/* Header & Filter */}
+        <Reveal>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="space-y-2.5 max-w-2xl">
             <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
@@ -51,8 +53,10 @@ export const Projects: React.FC<ProjectsProps> = ({ lang }) => {
             </div>
           )}
         </div>
+        </Reveal>
 
         {/* Projects Bento Grid */}
+        <Reveal delay={100}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredProjects.map((project, idx) => {
             const isHeroProject =
@@ -62,6 +66,7 @@ export const Projects: React.FC<ProjectsProps> = ({ lang }) => {
               filteredProjects.length % 2 === 1;
             return (
               <BentoCard
+                tilt
                 key={project.id}
                 className={`overflow-hidden flex flex-col justify-between group ${
                   isHeroProject ? 'lg:col-span-2 lg:grid lg:grid-cols-12' : ''
@@ -181,6 +186,7 @@ export const Projects: React.FC<ProjectsProps> = ({ lang }) => {
             );
           })}
         </div>
+        </Reveal>
       </div>
 
       {/* Case Study Glass Modal */}

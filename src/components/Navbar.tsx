@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Globe, Menu, X, Terminal } from 'lucide-react';
+import { Globe, Menu, Search, Terminal, X } from 'lucide-react';
 import { Language, profileData } from '../data/profileData';
 
 interface NavbarProps {
   lang: Language;
   setLang: (lang: Language) => void;
+  onOpenCommand: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, onOpenCommand }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -70,8 +71,19 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
             ))}
           </div>
 
-          {/* Right Controls: Language Switch + Availability Dot */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Controls: Command Palette + Language Switch + Availability Dot */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onOpenCommand}
+              aria-label="Open Command Palette"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 text-slate-400" />
+              <span className="px-1.5 py-0.5 rounded bg-white/[0.06] text-[10px] text-slate-400">
+                Ctrl K
+              </span>
+            </button>
+
             <button
               onClick={toggleLanguage}
               aria-label="Toggle Language"

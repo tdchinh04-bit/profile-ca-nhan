@@ -2,6 +2,7 @@ import React from 'react';
 import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { Language, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
+import { Reveal } from './Reveal';
 
 interface ExperienceProps {
   lang: Language;
@@ -12,16 +13,19 @@ export const Experience: React.FC<ExperienceProps> = ({ lang }) => {
     <section id="experience" className="py-20 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-10 sm:mb-12 space-y-2.5">
-          <span className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
-            {profileData.experience.sectionLabel[lang]}
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            {profileData.experience.sectionTitle[lang]}
-          </h2>
-        </div>
+        <Reveal>
+          <div className="mb-10 sm:mb-12 space-y-2.5">
+            <span className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
+              {profileData.experience.sectionLabel[lang]}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              {profileData.experience.sectionTitle[lang]}
+            </h2>
+          </div>
+        </Reveal>
 
         {/* Timeline List */}
+        <Reveal delay={100}>
         <div className="relative space-y-6 before:hidden md:before:block before:absolute before:left-7 before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-indigo-500/60 before:via-cyan-400/30 before:to-transparent">
           {profileData.experience.items.map((item) => {
             const isWork = item.type === 'work';
@@ -96,6 +100,7 @@ export const Experience: React.FC<ExperienceProps> = ({ lang }) => {
             );
           })}
         </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Award, Layers } from 'lucide-react';
 import { Language, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
+import { Reveal } from './Reveal';
 
 interface TechStackProps {
   lang: Language;
@@ -26,7 +27,8 @@ export const TechStack: React.FC<TechStackProps> = ({ lang }) => {
     <section id="skills" className="py-20 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
       <div className="mx-auto max-w-6xl">
         {/* Header + Filter row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="space-y-2.5 max-w-2xl">
             <span className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
               {profileData.skills.sectionLabel[lang]}
@@ -56,8 +58,10 @@ export const TechStack: React.FC<TechStackProps> = ({ lang }) => {
             ))}
           </div>
         </div>
+        </Reveal>
 
         {/* Tech Grid */}
+        <Reveal delay={100}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {filteredItems.map((tech) => (
             <BentoCard
@@ -84,8 +88,10 @@ export const TechStack: React.FC<TechStackProps> = ({ lang }) => {
             </BentoCard>
           ))}
         </div>
+        </Reveal>
 
         {/* Certifications & Language Bento Strip */}
+        <Reveal delay={150}>
         <div className="mt-12">
           <div className="flex items-center gap-2.5 mb-5">
             <Award className="w-4 h-4 text-cyan-400" />
@@ -122,6 +128,7 @@ export const TechStack: React.FC<TechStackProps> = ({ lang }) => {
             ))}
           </div>
         </div>
+        </Reveal>
 
         {/* Subtle infinite marquee strip */}
         <div className="mt-10 relative overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] py-3.5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">

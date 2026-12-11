@@ -9,10 +9,14 @@ import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
+import { ScrollProgress } from './components/ScrollProgress';
+import { CursorGlow } from './components/CursorGlow';
+import { CommandPalette } from './components/CommandPalette';
 
 export function App() {
   const [lang, setLang] = useState<Language>('vi');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -27,9 +31,16 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#07080d] text-slate-100 relative selection:bg-indigo-500/30 selection:text-indigo-100">
-      <Navbar lang={lang} setLang={setLang} />
+      <ScrollProgress />
+      <CursorGlow />
 
-      <main>
+      <Navbar
+        lang={lang}
+        setLang={setLang}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
+
+      <main className="relative z-10">
         <Hero lang={lang} onNotify={showToast} />
         <BentoAbout lang={lang} />
         <TechStack lang={lang} />
@@ -40,6 +51,14 @@ export function App() {
 
       <Footer lang={lang} />
       <Toast message={toastMsg} />
+
+      <CommandPalette
+        lang={lang}
+        setLang={setLang}
+        open={commandOpen}
+        setOpen={setCommandOpen}
+        onNotify={showToast}
+      />
     </div>
   );
 }

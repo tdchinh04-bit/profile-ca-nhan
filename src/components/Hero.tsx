@@ -10,6 +10,7 @@ import {
 import { Language, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
 import { FacebookIcon, TikTokIcon } from './SocialIcons';
+import { NetworkBackground } from './NetworkBackground';
 
 interface HeroProps {
   lang: Language;
@@ -18,16 +19,43 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ lang, onNotify }) => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [typedText, setTypedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const roles = profileData.personal.roles[lang];
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [roles.length]);
+    setTypedText('');
+    setIsDeleting(false);
+    setRoleIndex(0);
+  }, [lang]);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex] ?? '';
+    let delay = isDeleting ? 35 : 65;
+
+    if (!isDeleting && typedText === currentRole) {
+      delay = 2000;
+    } else if (isDeleting && typedText === '') {
+      delay = 250;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && typedText === currentRole) {
+        setIsDeleting(true);
+      } else if (isDeleting && typedText === '') {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      } else if (isDeleting) {
+        setTypedText(currentRole.slice(0, typedText.length - 1));
+      } else {
+        setTypedText(currentRole.slice(0, typedText.length + 1));
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [isDeleting, roleIndex, roles, typedText]);
 
   const handleCopyEmail = async () => {
     try {
@@ -53,6 +81,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onNotify }) => {
           style={{ animationDelay: '2.5s' }}
         />
         <div className="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_78%)]" />
+        <NetworkBackground />
       </div>
 
       <div className="relative mx-auto max-w-6xl w-full">
@@ -76,11 +105,9 @@ export const Hero: React.FC<HeroProps> = ({ lang, onNotify }) => {
                 <Sparkles className="w-4 h-4 text-cyan-400" />
                 <span>{profileData.personal.name}</span>
                 <span className="text-slate-600">•</span>
-                <span
-                  key={roleIndex}
-                  className="text-cyan-300 transition-all duration-300"
-                >
-                  {roles[roleIndex]}
+                <span className="text-cyan-300 inline-flex items-center min-h-[1.25rem]">
+                  {typedText}
+                  <span className="ml-0.5 inline-block w-[2px] h-4 bg-cyan-300 animate-cursor-blink" />
                 </span>
               </div>
 
@@ -155,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onNotify }) => {
 
           {/* Right Profile Glass Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <BentoCard className="w-full max-w-md p-5 sm:p-6 animate-float-slow">
+            <BentoCard tilt className="w-full max-w-md p-5 sm:p-6 animate-float-slow">
               {/* Top window chrome */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-1.5">

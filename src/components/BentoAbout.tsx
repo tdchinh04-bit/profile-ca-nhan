@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Clock, Code2, Compass, Cpu, Quote, Terminal as TerminalIcon } from 'lucide-react';
 import { Language, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
+import { Reveal } from './Reveal';
 
 interface BentoAboutProps {
   lang: Language;
@@ -38,17 +39,20 @@ export const BentoAbout: React.FC<BentoAboutProps> = ({ lang }) => {
     <section id="about" className="py-20 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-10 sm:mb-12 space-y-2.5">
-          <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
-            {profileData.about.sectionLabel[lang]}
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            {profileData.about.sectionTitle[lang]}
-          </h2>
-        </div>
+        <Reveal>
+          <div className="mb-10 sm:mb-12 space-y-2.5">
+            <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
+              {profileData.about.sectionLabel[lang]}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              {profileData.about.sectionTitle[lang]}
+            </h2>
+          </div>
+        </Reveal>
 
         {/* 12-column Asymmetric Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Card 1: Bio & Craftsmanship (7 cols) */}
           <BentoCard className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div>
@@ -200,7 +204,8 @@ export const BentoAbout: React.FC<BentoAboutProps> = ({ lang }) => {
               <span>Velocity</span>
             </div>
           </BentoCard>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

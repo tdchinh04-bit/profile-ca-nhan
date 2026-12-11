@@ -3,6 +3,7 @@ import { Check, Copy, ExternalLink, Mail } from 'lucide-react';
 import { Language, profileData } from '../data/profileData';
 import { BentoCard } from './BentoCard';
 import { FacebookIcon, TikTokIcon } from './SocialIcons';
+import { Reveal } from './Reveal';
 
 interface ContactProps {
   lang: Language;
@@ -44,19 +45,22 @@ export const Contact: React.FC<ContactProps> = ({ lang, onNotify }) => {
     <section id="contact" className="py-20 sm:py-24 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="mb-10 sm:mb-12 space-y-2.5 max-w-2xl">
-          <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
-            {profileData.contact.sectionLabel[lang]}
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            {profileData.contact.sectionTitle[lang]}
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400">
-            {profileData.contact.sectionDesc[lang]}
-          </p>
-        </div>
+        <Reveal>
+          <div className="mb-10 sm:mb-12 space-y-2.5 max-w-2xl">
+            <span className="font-mono text-xs tracking-widest text-cyan-400 uppercase">
+              {profileData.contact.sectionLabel[lang]}
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              {profileData.contact.sectionTitle[lang]}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-400">
+              {profileData.contact.sectionDesc[lang]}
+            </p>
+          </div>
+        </Reveal>
 
         {/* 12-col Balanced Bento Contact Row */}
+        <Reveal delay={100}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
           {/* Direct Email Card (6 cols) */}
           <BentoCard className="md:col-span-2 lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
@@ -149,6 +153,7 @@ export const Contact: React.FC<ContactProps> = ({ lang, onNotify }) => {
             );
           })}
         </div>
+        </Reveal>
       </div>
     </section>
   );
